@@ -395,11 +395,20 @@ class _DesktopHomePageState extends State<DesktopHomePage>
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (isWindows && bind.mainGetAppNameSync() == 'AsmaryDesk')
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Image.asset(
+                'assets/asmary_banner.webp',
+                fit: BoxFit.contain,
+                semanticLabel: 'شرکت خدمات میدان نفتی آسماری',
+              ),
+            ),
           Column(
             children: [
               if (!isOutgoingOnly)
                 Align(
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                   child: Text(
                     translate("Your Desktop"),
                     style: Theme.of(context).textTheme.titleLarge,

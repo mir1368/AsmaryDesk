@@ -2516,6 +2516,18 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
 }
 
 pub fn load_custom_client() {
+    #[cfg(all(target_os = "windows", target_arch = "x86_64", feature = "flutter"))]
+    {
+        *config::APP_NAME.write().unwrap() = "AsmaryDesk".to_owned();
+        let mut defaults = config::DEFAULT_SETTINGS.write().unwrap();
+        for (key, value) in [
+            ("custom-rendezvous-server", "relay.asmaryco.com"),
+            ("relay-server", "relay.asmaryco.com"),
+            ("key", "87orFlDv+RV7WaziJaptq0p49vtyUcFFCgPhUr8xdt4="),
+        ] {
+            defaults.insert(key.to_owned(), value.to_owned());
+        }
+    }
     #[cfg(debug_assertions)]
     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
         read_custom_client(data.trim());

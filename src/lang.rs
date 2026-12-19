@@ -203,11 +203,10 @@ pub fn translate(name: String) -> String {
 }
 
 pub fn translate_locale(name: String, locale: &str) -> String {
-    let lang = resolve_lang(
-        &hbb_common::config::LocalConfig::get_option("lang"),
-        locale,
-        cjk_ui_unavailable(),
-    );
+    let preference = hbb_common::config::LocalConfig::get_option("lang");
+    #[cfg(all(target_os = "windows", target_arch = "x86_64", feature = "flutter"))]
+    let locale = if preference.is_empty() { "fa" } else { locale };
+    let lang = resolve_lang(&preference, locale, cjk_ui_unavailable());
     let m = match lang.as_str() {
         "fr" => fr::T.deref(),
         "zh-cn" => cn::T.deref(),

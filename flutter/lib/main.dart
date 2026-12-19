@@ -371,6 +371,14 @@ void _runApp(
         GlobalCupertinoLocalizations.delegate,
       ],
       supportedLocales: supportedLocales,
+      locale: isWindows && bind.mainGetAppNameSync() == 'AsmaryDesk'
+          ? Locale(() {
+              final lang = bind.mainGetLocalOption(key: 'lang');
+              return lang.isEmpty || lang == 'default'
+                  ? 'fa'
+                  : lang.split(RegExp('[-_]')).first;
+            }())
+          : null,
       navigatorObservers: [
         // FirebaseAnalyticsObserver(analytics: analytics),
         BotToastNavigatorObserver(),
